@@ -1,0 +1,227 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+---
+
+<AdminLayout title="SparkleWash Admin Dashboard">
+  <div class="flex h-screen overflow-hidden">
+    <!-- Sidebar -->
+    <aside class="w-64 border-r border-slate-200 dark:border-slate-800 flex flex-col bg-white dark:bg-[#101622]/50">
+      <div class="p-6 flex items-center gap-3">
+        <div class="bg-primary rounded-lg p-2 text-white shadow-lg shadow-primary/20">
+          <span class="material-symbols-outlined text-2xl">local_car_wash</span>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold leading-none text-slate-900 dark:text-white">SparkleWash</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Admin Portal</p>
+        </div>
+      </div>
+      <nav class="flex-1 px-4 space-y-2 mt-4">
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary" href="#">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span class="text-sm font-semibold">Dashboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+          <span class="material-symbols-outlined">calendar_month</span>
+          <span class="text-sm font-semibold">Bookings</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+          <span class="material-symbols-outlined">badge</span>
+          <span class="text-sm font-semibold">Staff Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+          <span class="material-symbols-outlined">settings_suggest</span>
+          <span class="text-sm font-semibold">Services</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+          <span class="material-symbols-outlined">bar_chart</span>
+          <span class="text-sm font-semibold">Reports</span>
+        </a>
+      </nav>
+      <div class="p-4 border-t border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-3 p-2">
+          <div class="size-10 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+            <img alt="User" class="w-full h-full object-cover" src="/admin-assets/alex.jpg"/>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-semibold truncate text-slate-900 dark:text-white">Alex Johnson</p>
+            <p class="text-xs text-slate-500 truncate">Manager</p>
+          </div>
+          <span class="material-symbols-outlined text-slate-400">logout</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col overflow-hidden bg-background">
+      <!-- Header -->
+      <header class="h-16 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-8 bg-white/50 dark:bg-background/50 backdrop-blur-md">
+        <div class="flex items-center gap-4 flex-1">
+          <div class="relative w-full max-w-md">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+            <input class="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-lg text-sm focus:ring-2 focus:ring-primary outline-none" placeholder="Search bookings, customers, or staff..." type="text"/>
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <button class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 transition-colors">
+            <span class="material-symbols-outlined">notifications</span>
+          </button>
+          <button class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all hover:bg-primary/90 shadow-md">
+            <span class="material-symbols-outlined text-sm">add</span>
+            New Booking
+          </button>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <div class="flex-1 overflow-y-auto p-8 space-y-8 custom-scrollbar">
+        <!-- Active Jobs Section -->
+        <section>
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h2 class="text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-none">Active Jobs</h2>
+              <p class="text-slate-500 dark:text-slate-400 text-sm mt-1 uppercase tracking-tighter font-bold">Monitoring car wash bays</p>
+            </div>
+            <div class="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">
+              <button class="px-3 py-1 text-xs font-bold bg-white dark:bg-slate-700 rounded shadow-sm text-slate-900 dark:text-white">Grid View</button>
+              <button class="px-3 py-1 text-xs font-bold text-slate-500">List View</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Job Card 1 -->
+            <div class="bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl p-5 space-y-4 hover:shadow-lg transition-shadow">
+              <div class="flex justify-between items-start">
+                <div class="bg-primary/10 text-primary px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider">Bay 01</div>
+                <span class="material-symbols-outlined text-slate-400 cursor-pointer">more_vert</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="size-14 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center overflow-hidden">
+                  <img alt="Car" class="w-full h-full object-cover" src="/admin-assets/tesla-y.jpg"/>
+                </div>
+                <div>
+                  <h3 class="font-bold text-base leading-tight text-slate-900 dark:text-white">Tesla Model Y</h3>
+                  <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">John Wick</p>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <div class="flex justify-between text-xs font-bold">
+                  <span class="text-primary uppercase tracking-tighter">Washing</span>
+                  <span class="text-slate-400">65%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
+                  <div class="h-full bg-primary rounded-full w-[65%] shadow-[0_0_8px_rgba(17,82,212,0.3)]"></div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-700">
+                <span class="material-symbols-outlined text-sm text-slate-400">person</span>
+                <span class="text-xs text-slate-500 font-medium">Staff: Mike R.</span>
+              </div>
+            </div>
+            <!-- Job Card 2 -->
+            <div class="bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl p-5 space-y-4 hover:shadow-lg transition-shadow">
+              <div class="flex justify-between items-start">
+                <div class="bg-primary/10 text-primary px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider">Bay 02</div>
+                <span class="material-symbols-outlined text-slate-400 cursor-pointer">more_vert</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="size-14 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center overflow-hidden">
+                  <img alt="Car" class="w-full h-full object-cover" src="/admin-assets/bmw.jpg"/>
+                </div>
+                <div>
+                  <h3 class="font-bold text-base leading-tight text-slate-900 dark:text-white">BMW 3 Series</h3>
+                  <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Sarah C.</p>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <div class="flex justify-between text-xs font-bold">
+                  <span class="text-emerald-500 uppercase tracking-tighter">Drying</span>
+                  <span class="text-slate-400">90%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
+                  <div class="h-full bg-emerald-500 rounded-full w-[90%] shadow-[0_0_8px_rgba(16,185,129,0.3)]"></div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-700">
+                <span class="material-symbols-outlined text-sm text-slate-400">person</span>
+                <span class="text-xs text-slate-500 font-medium">Staff: David L.</span>
+              </div>
+            </div>
+            <!-- Empty Bay -->
+            <div class="bg-slate-50 dark:bg-slate-900/30 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl p-5 flex flex-col items-center justify-center text-center space-y-3">
+              <div class="size-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+                <span class="material-symbols-outlined text-slate-400">add_circle</span>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm text-slate-600 dark:text-slate-400 uppercase tracking-wide">Bay 04 Empty</h3>
+                <p class="text-xs text-slate-500 font-medium">Ready for next vehicle</p>
+              </div>
+              <button class="text-xs font-bold text-primary hover:underline uppercase tracking-wider">Assign Job</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Insights -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div class="bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm">
+            <div class="p-6 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center">
+              <h3 class="font-bold text-lg text-slate-900 dark:text-white">Staff Roster</h3>
+              <button class="text-xs font-bold text-primary uppercase">View All</button>
+            </div>
+            <table class="w-full text-left">
+              <thead class="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-[10px] font-black uppercase tracking-widest text-slate-400">
+                <tr>
+                  <th class="px-6 py-4">Employee</th>
+                  <th class="px-6 py-4">Role</th>
+                  <th class="px-6 py-4">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+                <tr>
+                  <td class="px-6 py-4">
+                    <div class="flex items-center gap-3">
+                      <div class="size-8 rounded-full bg-primary/20 flex items-center justify-center text-primary font-black text-[10px]">MR</div>
+                      <span class="text-sm font-semibold text-slate-900 dark:text-white">Mike Ross</span>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-tighter">Lead Detailer</td>
+                  <td class="px-6 py-4">
+                    <span class="flex items-center gap-2 text-[10px] font-black text-emerald-500 uppercase">
+                      <span class="size-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Active
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-primary p-6 rounded-xl text-white space-y-2 shadow-lg shadow-primary/20 relative overflow-hidden group">
+              <h4 class="text-[10px] font-black opacity-70 uppercase tracking-widest">Revenue Today</h4>
+              <p class="text-3xl font-black tracking-tighter">$1,482.00</p>
+              <div class="flex items-center gap-2 text-[10px] font-black bg-white/20 w-fit px-2 py-1 rounded">
+                <span class="material-symbols-outlined text-xs">trending_up</span> 12% GROWTH
+              </div>
+            </div>
+            <div class="bg-slate-900 p-6 rounded-xl text-white space-y-2 shadow-lg shadow-slate-900/20 relative overflow-hidden group">
+              <h4 class="text-[10px] font-black opacity-70 uppercase tracking-widest">Avg Wait Time</h4>
+              <p class="text-3xl font-black tracking-tighter">18 MIN</p>
+              <div class="flex items-center gap-2 text-[10px] font-black bg-emerald-500/30 text-emerald-300 w-fit px-2 py-1 rounded">
+                <span class="material-symbols-outlined text-xs">check_circle</span> OPTIMAL
+              </div>
+            </div>
+            <div class="col-span-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-6 rounded-xl flex items-center justify-between group hover:border-amber-500/30 transition-all">
+              <div class="flex items-center gap-4">
+                <div class="size-12 rounded-lg bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center text-amber-600">
+                  <span class="material-symbols-outlined text-2xl">warning</span>
+                </div>
+                <div>
+                  <h4 class="font-bold text-slate-900 dark:text-white">Supplies Running Low</h4>
+                  <p class="text-xs font-bold text-slate-500 uppercase tracking-tighter">Wheel cleaner at 15%</p>
+                </div>
+              </div>
+              <button class="bg-slate-100 dark:bg-slate-700 px-4 py-2 rounded-lg text-xs font-black text-slate-900 dark:text-white uppercase tracking-wider">Order</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</AdminLayout>

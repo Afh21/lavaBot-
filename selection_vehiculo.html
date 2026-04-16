@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EcoWash Elite - Select Service</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1152d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 px-6 py-4 lg:px-40">
+<div class="flex items-center gap-3">
+<div class="text-primary flex items-center">
+<span class="material-symbols-outlined text-3xl">water_drop</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-xl font-bold leading-tight tracking-tight">EcoWash Elite</h2>
+</div>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<main class="flex-1 flex flex-col items-center px-4 py-8 lg:px-40">
+<div class="w-full max-w-[800px] flex flex-col gap-8"><!-- Stepper -->
+<div class="grid grid-cols-3 gap-0 w-full mb-12">
+<div class="flex flex-col items-center group">
+<div class="flex items-center w-full">
+<div class="h-0.5 grow bg-transparent"></div>
+<div class="flex size-10 items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-xl">check</span>
+</div>
+<div class="h-0.5 grow bg-primary"></div>
+</div>
+<div class="mt-2 text-center">
+<p class="text-sm font-semibold text-slate-900 dark:text-white">Vehículo</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Completado</p>
+</div>
+</div>
+<div class="flex flex-col items-center group">
+<div class="flex items-center w-full">
+<div class="h-0.5 grow bg-primary"></div>
+<div class="flex size-10 items-center justify-center rounded-full border-2 border-primary bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-xl">local_car_wash</span>
+</div>
+<div class="h-0.5 grow bg-slate-200 dark:bg-slate-800"></div>
+</div>
+<div class="mt-2 text-center">
+<p class="text-sm font-semibold text-primary">Servicio</p>
+<p class="text-xs text-primary/80 uppercase tracking-tighter font-bold">Activo</p>
+</div>
+</div>
+<div class="flex flex-col items-center group">
+<div class="flex items-center w-full">
+<div class="h-0.5 grow bg-slate-200 dark:bg-slate-800"></div>
+<div class="flex size-10 items-center justify-center rounded-full border-2 border-slate-200 dark:border-slate-800 text-slate-400">
+<span class="material-symbols-outlined text-xl">calendar_today</span>
+</div>
+<div class="h-0.5 grow bg-transparent"></div>
+</div>
+<div class="mt-2 text-center">
+<p class="text-sm font-semibold text-slate-400 dark:text-slate-500">Agenda</p>
+<p class="text-xs text-slate-400 dark:text-slate-500">Pendiente</p>
+</div>
+</div>
+</div>
+<!-- Page Header -->
+<div class="text-center mb-10">
+<h1 class="text-3xl font-black text-slate-900 dark:text-white mb-2 tracking-tight">Seleccione su Vehículo</h1>
+<p class="text-slate-500 dark:text-slate-400">Elija el tipo de vehículo para el servicio</p>
+</div>
+<!-- Vehicle Selection Grid -->
+<div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-24">
+<!-- Carro -->
+<button class="flex flex-col items-center justify-center p-6 rounded-2xl bg-white dark:bg-slate-900 border-2 border-primary ring-4 ring-primary/10 transition-all hover:scale-105">
+<span class="material-symbols-outlined text-4xl text-primary mb-3">directions_car</span>
+<h3 class="font-bold text-slate-900 dark:text-white text-lg">Carro</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 text-center">Sedán / SUV / Hatchback</p>
+</button>
+<!-- Moto -->
+<button class="flex flex-col items-center justify-center p-6 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-100 dark:border-slate-800 transition-all hover:border-primary/50 hover:scale-105 group">
+<span class="material-symbols-outlined text-4xl text-slate-400 group-hover:text-primary mb-3 transition-colors">two_wheeler</span>
+<h3 class="font-bold text-slate-900 dark:text-white text-lg">Moto</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 text-center">Motorcycle</p>
+</button>
+<!-- Cicla -->
+<button class="flex flex-col items-center justify-center p-6 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-100 dark:border-slate-800 transition-all hover:border-primary/50 hover:scale-105 group">
+<span class="material-symbols-outlined text-4xl text-slate-400 group-hover:text-primary mb-3 transition-colors">pedal_bike</span>
+<h3 class="font-bold text-slate-900 dark:text-white text-lg">Cicla</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 text-center">Bicycle</p>
+</button>
+<!-- Trimoto -->
+<button class="flex flex-col items-center justify-center p-6 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-100 dark:border-slate-800 transition-all hover:border-primary/50 hover:scale-105 group">
+<span class="material-symbols-outlined text-4xl text-slate-400 group-hover:text-primary mb-3 transition-colors">electric_rickshaw</span>
+<h3 class="font-bold text-slate-900 dark:text-white text-lg">Trimoto</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 text-center">3 Wheelers</p>
+</button>
+<!-- Camión -->
+<button class="flex flex-col items-center justify-center p-6 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-100 dark:border-slate-800 transition-all hover:border-primary/50 hover:scale-105 group">
+<span class="material-symbols-outlined text-4xl text-slate-400 group-hover:text-primary mb-3 transition-colors">local_shipping</span>
+<h3 class="font-bold text-slate-900 dark:text-white text-lg">Camión</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 text-center">Heavy Truck</p>
+</button>
+</div></div>
+</main>
+<!-- Fixed Footer -->
+<footer class="fixed bottom-0 left-0 right-0 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 px-6 py-6 lg:px-40 flex items-center justify-center z-50">
+<div class="w-full max-w-[800px] flex items-center justify-between gap-8">
+<div class="flex flex-col">
+<p class="text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 font-bold">Estimated Total</p>
+<p class="text-2xl font-black text-primary">$25.00</p>
+</div>
+<button class="flex-1 max-w-[300px] flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white py-4 rounded-xl font-bold text-lg shadow-lg shadow-primary/30 transition-all">
+                    Next Step
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</footer>
+</div>
+</div>
+</body></html>

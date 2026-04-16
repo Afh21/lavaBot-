@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Live Car Wash Tracking</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1152d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .step-active .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="mx-auto flex w-full max-w-[960px] flex-1 flex-col py-5 px-4 md:px-10">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 px-4 py-4 mb-6">
+<div class="flex items-center gap-4">
+<div class="flex size-10 items-center justify-center rounded-xl bg-primary text-white">
+<span class="material-symbols-outlined">local_car_wash</span>
+</div>
+<div>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight">Live Tracking</h2>
+<p class="text-slate-500 dark:text-slate-400 text-xs">Order #CW-8821</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex size-10 cursor-pointer items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex size-10 cursor-pointer items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined">history</span>
+</button>
+</div>
+</header>
+<main class="flex flex-col gap-8">
+<section class="rounded-2xl bg-white dark:bg-slate-900/50 p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex flex-col gap-6">
+<div class="flex items-center gap-4">
+<div class="bg-primary/10 p-3 rounded-full">
+<span class="material-symbols-outlined text-primary text-3xl">water_drop</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-end mb-2">
+<h1 class="text-xl font-bold">Premium Eco Wash</h1>
+<span class="text-primary font-bold text-lg">40%</span>
+</div>
+<div class="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-3 overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-500" style="width: 40%;"></div>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-3 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span>
+                                    Estimated completion in 12 mins
+                                </p>
+</div>
+</div>
+</div>
+</section>
+<section class="flex flex-col px-2">
+<h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-6">Service Status</h3>
+<div class="flex flex-col gap-0">
+<!-- Step 1: Completed -->
+<div class="grid grid-cols-[48px_1fr] gap-x-4">
+<div class="flex flex-col items-center">
+<div class="flex size-10 items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<div class="w-1 bg-primary h-12"></div>
+</div>
+<div class="flex flex-col pb-8 pt-1">
+<p class="text-lg font-bold text-slate-900 dark:text-slate-100">In Queue</p>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Completed at 10:15 AM</p>
+</div>
+</div>
+<!-- Step 2: Active -->
+<div class="grid grid-cols-[48px_1fr] gap-x-4 step-active">
+<div class="flex flex-col items-center">
+<div class="flex size-10 items-center justify-center rounded-full bg-primary text-white ring-4 ring-primary/20 animate-pulse">
+<span class="material-symbols-outlined">waves</span>
+</div>
+<div class="w-1 bg-slate-200 dark:bg-slate-800 h-12"></div>
+</div>
+<div class="flex flex-col pb-8 pt-1">
+<p class="text-lg font-bold text-primary">Washing</p>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Started at 10:20 AM</p>
+</div>
+</div>
+<!-- Step 3: Pending -->
+<div class="grid grid-cols-[48px_1fr] gap-x-4">
+<div class="flex flex-col items-center">
+<div class="flex size-10 items-center justify-center rounded-full bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-600">
+<span class="material-symbols-outlined">air</span>
+</div>
+<div class="w-1 bg-slate-200 dark:bg-slate-800 h-12"></div>
+</div>
+<div class="flex flex-col pb-8 pt-1">
+<p class="text-lg font-bold text-slate-400 dark:text-slate-600">Drying</p>
+<p class="text-slate-400 dark:text-slate-600 text-sm">Pending</p>
+</div>
+</div>
+<!-- Step 4: Ready -->
+<div class="grid grid-cols-[48px_1fr] gap-x-4">
+<div class="flex flex-col items-center">
+<div class="flex size-10 items-center justify-center rounded-full bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-600">
+<span class="material-symbols-outlined">colors_spark</span>
+</div>
+</div>
+<div class="flex flex-col pt-1">
+<p class="text-lg font-bold text-slate-400 dark:text-slate-600">Ready for pickup</p>
+<p class="text-slate-400 dark:text-slate-600 text-sm">Pending</p>
+</div>
+</div>
+</div>
+</section>
+<section class="mb-10">
+<div class="overflow-hidden rounded-2xl bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 shadow-xl transition-all hover:border-primary/30">
+<div class="flex flex-col md:flex-row">
+<div class="flex flex-1 flex-col gap-6 p-6">
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-widest mb-1">Assigned Detailer</p>
+<h4 class="text-slate-900 dark:text-slate-100 text-2xl font-extrabold tracking-tight">Juan Pérez</h4>
+<div class="flex items-center gap-2 mt-2">
+<div class="flex text-amber-400">
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium">Expert Detailer • 5.0 Rating</p>
+</div>
+</div>
+<div class="flex flex-wrap gap-3">
+<button class="flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-white transition-all hover:bg-primary/90 hover:scale-[1.02] active:scale-95 shadow-lg shadow-primary/25">
+<span class="material-symbols-outlined text-lg">chat_bubble</span>
+                                        Message Juan
+                                    </button>
+<button class="flex size-12 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition-all hover:bg-primary/10">
+<span class="material-symbols-outlined">call</span>
+</button>
+</div>
+</div>
+<div class="relative h-48 md:h-auto md:w-64 shrink-0">
+<img alt="Juan Perez professional portrait" class="h-full w-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-700" data-alt="Professional detailer smiling in a modern garage" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBt7XxbN8YJpdZ-5n3u3aOoNe9vziVso-c_I2TGBiHsgUWHwPahT-Q9l0WN55zrO5cS6ruUnBVBTqvEyhXnptRhdmlEIQ8OFfHqFGDOCckHj5YHw67x5l8rSjoQyfyYtQLzsMR3sydwjJxlP8PBXab1aTvxVixIe0PpKT3mU81RIkUhuwOEAT5OWXAIAKV2T5VMGzB7bIF6a9UOrsHPS9KWrIEnS_FlfRa_4yNrfgn3JOqxi4wGKzxX74RsmqAAE-tOV09L_zA6uA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent md:bg-gradient-to-l"></div>
+</div>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+<div class="flex items-center gap-4 rounded-xl bg-slate-100 dark:bg-slate-800/50 p-4 border border-slate-200 dark:border-slate-800">
+<div class="size-12 rounded-lg bg-white dark:bg-slate-900 flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-2xl">directions_car</span>
+</div>
+<div>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Vehicle</p>
+<p class="font-bold">Tesla Model 3 • Midnight Silver</p>
+</div>
+</div>
+<div class="flex items-center gap-4 rounded-xl bg-slate-100 dark:bg-slate-800/50 p-4 border border-slate-200 dark:border-slate-800">
+<div class="size-12 rounded-lg bg-white dark:bg-slate-900 flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-2xl">location_on</span>
+</div>
+<div>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Location</p>
+<p class="font-bold" data-location="Los Angeles">Downtown Service Center</p>
+</div>
+</div>
+</div>
+</main>
+<footer class="mt-auto py-8 text-center">
+<p class="text-slate-500 dark:text-slate-400 text-xs">Need help with your booking? <a class="text-primary font-semibold hover:underline" href="#">Contact Support</a></p>
+</footer>
+</div>
+</div>
+</div>
+</body></html>

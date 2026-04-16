@@ -1,0 +1,117 @@
+---
+interface Props {
+  currentStep: 'vehicle' | 'service' | 'agenda' | 'payment';
+}
+
+const { currentStep } = Astro.props;
+
+const steps = [
+  { id: 'vehicle', label: 'Vehículo', shortLabel: 'Veh', icon: 'directions_car', number: 1 },
+  { id: 'service', label: 'Servicio', shortLabel: 'Serv', icon: 'local_car_wash', number: 2 },
+  { id: 'agenda', label: 'Agenda', shortLabel: 'Fecha', icon: 'calendar_today', number: 3 },
+  { id: 'payment', label: 'Pago', shortLabel: 'Pago', icon: 'payments', number: 4 },
+];
+
+const getStepState = (stepId: string) => {
+  if (currentStep === stepId) return 'current';
+  const stepOrder = ['vehicle', 'service', 'agenda', 'payment'];
+  const currentIdx = stepOrder.indexOf(currentStep);
+  const stepIdx = stepOrder.indexOf(stepId);
+  if (stepIdx < currentIdx) return 'completed';
+  return 'upcoming';
+};
+
+const getProgressWidth = () => {
+  const stepOrder = ['vehicle', 'service', 'agenda', 'payment'];
+  const currentIdx = stepOrder.indexOf(currentStep);
+  if (currentIdx === 0) return '0%';
+  if (currentIdx === 1) return '33%';
+  if (currentIdx === 2) return '66%';
+  return '100%';
+};
+---
+
+<div class="w-full mb-8 sm:mb-10">
+  <!-- Stepper Container -->
+  <div class="relative flex items-start justify-between w-full">
+    
+    <!-- Progress Bar Background -->
+    <div class="absolute top-4 sm:top-5 left-0 w-full h-1 bg-slate-200 dark:bg-slate-700 rounded-full -z-10"></div>
+    
+    <!-- Progress Bar Fill -->
+    <div 
+      class="absolute top-4 sm:top-5 left-0 h-1 bg-gradient-to-r from-[#1152d4] to-[#3b82f6] rounded-full -z-10 transition-all duration-500 ease-out"
+      style={`width: ${getProgressWidth()}`}
+    ></div>
+
+    {steps.map((step) => {
+      const state = getStepState(step.id);
+      const isCompleted = state === 'completed';
+      const isCurrent = state === 'current';
+      const isUpcoming = state === 'upcoming';
+      
+      return (
+        <div class="flex flex-col items-center relative group flex-1">
+          {/* Step Circle */}
+          <div 
+            class={`
+              relative flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full 
+              transition-all duration-300 ease-out
+              ${isCompleted 
+                ? 'bg-[#1152d4] text-white shadow-lg shadow-[#1152d4]/30 scale-100' 
+                : isCurrent 
+                  ? 'bg-white dark:bg-slate-800 text-[#1152d4] border-2 border-[#1152d4] shadow-lg shadow-[#1152d4]/20 scale-110 ring-2 sm:ring-4 ring-[#1152d4]/10' 
+                  : 'bg-white dark:bg-slate-800 text-slate-400 border-2 border-slate-200 dark:border-slate-600 scale-100'
+              }
+            `}
+          >
+            {/* Icon or Check */}
+            <span class="material-symbols-outlined text-sm sm:text-lg transition-all duration-300">
+              {isCompleted ? 'check' : step.icon}
+            </span>
+            
+            {/* Pulse animation for current step */}
+            {isCurrent && (
+              <span class="absolute inset-0 rounded-full animate-ping bg-[#1152d4]/20"></span>
+            )}
+          </div>
+          
+          {/* Step Label */}
+          <div class="mt-2 sm:mt-3 text-center px-1">
+            <p 
+              class={`
+                text-[10px] sm:text-xs font-semibold uppercase tracking-wide transition-colors duration-300 leading-tight
+                ${isCompleted || isCurrent ? 'text-[#1152d4]' : 'text-slate-400'}
+              `}
+            >
+              <span class="hidden sm:inline">{step.label}</span>
+              <span class="sm:hidden">{step.shortLabel}</span>
+            </p>
+            <p 
+              class={`
+                hidden sm:block text-[10px] mt-0.5 transition-colors duration-300
+                ${isCompleted ? 'text-emerald-500 font-medium' : isCurrent ? 'text-[#1152d4]/70' : 'text-slate-300'}
+              `}
+            >
+              {isCompleted ? 'Listo' : isCurrent ? 'Ahora' : 'Pendiente'}
+            </p>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+</div>
+
+<style>
+  /* Smooth transitions for step changes */
+  .step-circle {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  /* Hover effects for interactive feel */
+  @media (hover: hover) {
+    .group:hover .step-circle {
+      transform: scale(1.05);
+    }
+  }
+</style>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EcoWash Elite - Select Service</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1152d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 px-6 py-4 lg:px-40">
+<div class="flex items-center gap-3">
+<div class="text-primary flex items-center">
+<span class="material-symbols-outlined text-3xl">water_drop</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-xl font-bold leading-tight tracking-tight">EcoWash Elite</h2>
+</div>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<main class="flex-1 flex flex-col items-center px-4 py-8 lg:px-40">
+<div class="w-full max-w-[800px] flex flex-col gap-8">
+<!-- Stepper -->
+<div class="grid grid-cols-3 gap-0 w-full">
+<div class="flex flex-col items-center group">
+<div class="flex items-center w-full">
+<div class="h-0.5 grow bg-transparent"></div>
+<div class="flex size-10 items-center justify-center rounded-full bg-primary text-white">
+<span class="material-symbols-outlined text-xl">check</span>
+</div>
+<div class="h-0.5 grow bg-primary"></div>
+</div>
+<div class="mt-2 text-center">
+<p class="text-sm font-semibold text-slate-900 dark:text-white">Vehicle</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Completed</p>
+</div>
+</div>
+<div class="flex flex-col items-center group">
+<div class="flex items-center w-full">
+<div class="h-0.5 grow bg-primary"></div>
+<div class="flex size-10 items-center justify-center rounded-full border-2 border-primary bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-xl">local_car_wash</span>
+</div>
+<div class="h-0.5 grow bg-slate-200 dark:bg-slate-800"></div>
+</div>
+<div class="mt-2 text-center">
+<p class="text-sm font-semibold text-primary">Service</p>
+<p class="text-xs text-primary/80">Active</p>
+</div>
+</div>
+<div class="flex flex-col items-center group">
+<div class="flex items-center w-full">
+<div class="h-0.5 grow bg-slate-200 dark:bg-slate-800"></div>
+<div class="flex size-10 items-center justify-center rounded-full border-2 border-slate-200 dark:border-slate-800 text-slate-400">
+<span class="material-symbols-outlined text-xl">calendar_today</span>
+</div>
+<div class="h-0.5 grow bg-transparent"></div>
+</div>
+<div class="mt-2 text-center">
+<p class="text-sm font-semibold text-slate-400 dark:text-slate-500">Schedule</p>
+<p class="text-xs text-slate-400 dark:text-slate-500">Pending</p>
+</div>
+</div>
+</div>
+<!-- Page Header -->
+<div class="space-y-1">
+<h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Select Service</h1>
+<p class="text-slate-500 dark:text-slate-400">Step 2 of 3: Choose the treatments for your vehicle</p>
+</div>
+<!-- Service Selection List -->
+<div class="flex flex-col gap-4">
+<!-- Simple Wash (Default Selected) -->
+<label class="flex items-center justify-between p-4 rounded-xl border-2 border-primary bg-primary/5 cursor-pointer group hover:bg-primary/10 transition-all">
+<div class="flex items-start gap-4">
+<div class="flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-white shrink-0">
+<span class="material-symbols-outlined">waves</span>
+</div>
+<div class="flex flex-col">
+<p class="text-lg font-bold text-slate-900 dark:text-white">Simple Wash</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">Exterior wash, tire dressing &amp; windows</p>
+<p class="text-primary font-bold mt-1">$25.00</p>
+</div>
+</div>
+<div class="relative flex items-center">
+<input checked="" class="h-6 w-6 rounded border-slate-300 dark:border-slate-700 text-primary focus:ring-primary focus:ring-offset-background-dark bg-transparent" type="checkbox"/>
+</div>
+</label>
+<!-- Special + Engine -->
+<label class="flex items-center justify-between p-4 rounded-xl border-2 border-slate-200 dark:border-slate-800 hover:border-primary/50 transition-all cursor-pointer bg-white dark:bg-slate-900/50">
+<div class="flex items-start gap-4">
+<div class="flex h-12 w-12 items-center justify-center rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 shrink-0">
+<span class="material-symbols-outlined">engineering</span>
+</div>
+<div class="flex flex-col">
+<p class="text-lg font-bold text-slate-900 dark:text-white">Special + Engine</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">Simple wash plus detailed engine cleaning</p>
+<p class="text-primary font-bold mt-1">$45.00</p>
+</div>
+</div>
+<div class="relative flex items-center">
+<input class="h-6 w-6 rounded border-slate-300 dark:border-slate-700 text-primary focus:ring-primary focus:ring-offset-background-dark bg-transparent" type="checkbox"/>
+</div>
+</label>
+<!-- Special + Upholstery -->
+<label class="flex items-center justify-between p-4 rounded-xl border-2 border-slate-200 dark:border-slate-800 hover:border-primary/50 transition-all cursor-pointer bg-white dark:bg-slate-900/50">
+<div class="flex items-start gap-4">
+<div class="flex h-12 w-12 items-center justify-center rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 shrink-0">
+<span class="material-symbols-outlined">airline_seat_recline_extra</span>
+</div>
+<div class="flex flex-col">
+<p class="text-lg font-bold text-slate-900 dark:text-white">Special + Upholstery</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">Interior deep cleaning and stain removal</p>
+<p class="text-primary font-bold mt-1">$75.00</p>
+</div>
+</div>
+<div class="relative flex items-center">
+<input class="h-6 w-6 rounded border-slate-300 dark:border-slate-700 text-primary focus:ring-primary focus:ring-offset-background-dark bg-transparent" type="checkbox"/>
+</div>
+</label>
+<!-- Waxing & Polishing -->
+<label class="flex items-center justify-between p-4 rounded-xl border-2 border-slate-200 dark:border-slate-800 hover:border-primary/50 transition-all cursor-pointer bg-white dark:bg-slate-900/50">
+<div class="flex items-start gap-4">
+<div class="flex h-12 w-12 items-center justify-center rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 shrink-0">
+<span class="material-symbols-outlined">auto_fix_high</span>
+</div>
+<div class="flex flex-col">
+<p class="text-lg font-bold text-slate-900 dark:text-white">Waxing &amp; Polishing</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">High-grade wax for showroom shine</p>
+<p class="text-primary font-bold mt-1">$60.00</p>
+</div>
+</div>
+<div class="relative flex items-center">
+<input class="h-6 w-6 rounded border-slate-300 dark:border-slate-700 text-primary focus:ring-primary focus:ring-offset-background-dark bg-transparent" type="checkbox"/>
+</div>
+</label>
+<!-- A/C Disinfection -->
+<label class="flex items-center justify-between p-4 rounded-xl border-2 border-slate-200 dark:border-slate-800 hover:border-primary/50 transition-all cursor-pointer bg-white dark:bg-slate-900/50">
+<div class="flex items-start gap-4">
+<div class="flex h-12 w-12 items-center justify-center rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 shrink-0">
+<span class="material-symbols-outlined">air</span>
+</div>
+<div class="flex flex-col">
+<p class="text-lg font-bold text-slate-900 dark:text-white">A/C Disinfection</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">Eliminate bacteria and odors from A/C vents</p>
+<p class="text-primary font-bold mt-1">$35.00</p>
+</div>
+</div>
+<div class="relative flex items-center">
+<input class="h-6 w-6 rounded border-slate-300 dark:border-slate-700 text-primary focus:ring-primary focus:ring-offset-background-dark bg-transparent" type="checkbox"/>
+</div>
+</label>
+<!-- Ceramic Coating -->
+<label class="flex items-center justify-between p-4 rounded-xl border-2 border-slate-200 dark:border-slate-800 hover:border-primary/50 transition-all cursor-pointer bg-white dark:bg-slate-900/50">
+<div class="flex items-start gap-4">
+<div class="flex h-12 w-12 items-center justify-center rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 shrink-0">
+<span class="material-symbols-outlined">shield</span>
+</div>
+<div class="flex flex-col">
+<p class="text-lg font-bold text-slate-900 dark:text-white">Ceramic Coating</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">Ultimate long-term paint protection</p>
+<p class="text-primary font-bold mt-1">$150.00</p>
+</div>
+</div>
+<div class="relative flex items-center">
+<input class="h-6 w-6 rounded border-slate-300 dark:border-slate-700 text-primary focus:ring-primary focus:ring-offset-background-dark bg-transparent" type="checkbox"/>
+</div>
+</label>
+</div>
+<!-- WhatsApp Notifications -->
+<div class="p-6 rounded-xl bg-primary/10 border border-primary/20 flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl">chat</span>
+</div>
+<div>
+<p class="font-bold text-slate-900 dark:text-white">WhatsApp Notifications</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">Get real-time updates on your service status</p>
+</div>
+</div>
+<button class="w-full md:w-auto px-6 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xl">notifications_active</span>
+                        Activate Alerts
+                    </button>
+</div>
+<!-- Spacer -->
+<div class="h-24"></div>
+</div>
+</main>
+<!-- Fixed Footer -->
+<footer class="fixed bottom-0 left-0 right-0 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 px-6 py-6 lg:px-40 flex items-center justify-center z-50">
+<div class="w-full max-w-[800px] flex items-center justify-between gap-8">
+<div class="flex flex-col">
+<p class="text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 font-bold">Estimated Total</p>
+<p class="text-2xl font-black text-primary">$25.00</p>
+</div>
+<button class="flex-1 max-w-[300px] flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white py-4 rounded-xl font-bold text-lg shadow-lg shadow-primary/30 transition-all">
+                    Next Step
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</footer>
+</div>
+</div>
+</body></html>

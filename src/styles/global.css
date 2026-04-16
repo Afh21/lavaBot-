@@ -1,0 +1,98 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --radius-sm: 0.25rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    
+    --color-primary: #1152d4;
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-border: var(--border);
+}
+
+:root {
+    --background: #f6f6f8;
+    --foreground: #0f172a;
+    --card: #ffffff;
+    --primary: #1152d4;
+    --border: #e2e8f0;
+}
+
+.dark {
+    --background: #101622;
+    --foreground: #f8fafc;
+    --card: #1e293b;
+    --primary: #1152d4;
+    --border: #1e293b;
+}
+
+.button-glow {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.button-glow:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 25px rgba(17, 82, 212, 0.2);
+}
+
+.button-glow:active {
+  transform: translateY(0);
+}
+
+/* Animación de pulso sutil para el botón de siguiente paso */
+@keyframes pulse-attention {
+  0%, 100% {
+    box-shadow: 0 10px 15px -3px rgba(17, 82, 212, 0.3), 0 4px 6px -4px rgba(17, 82, 212, 0.3);
+  }
+  50% {
+    box-shadow: 0 20px 25px -5px rgba(17, 82, 212, 0.5), 0 8px 10px -6px rgba(17, 82, 212, 0.4);
+  }
+}
+
+.animate-pulse-attention {
+  animation: pulse-attention 2s ease-in-out infinite;
+}
+
+/* Animación de rebote horizontal para la flecha */
+@keyframes bounce-x {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+.animate-bounce-x {
+  animation: bounce-x 1s ease-in-out infinite;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  /* Mejoras de scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--background);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+}
